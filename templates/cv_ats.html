@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ candidate.full_name }} - CV</title>
+  <style>{{ css_content }}</style>
+</head>
+<body>
+  <header>
+    <h1>{{ candidate.full_name }}</h1>
+    <p class="headline">{{ plan.headline }}</p>
+    <p class="contact-line">
+      {{ candidate.location.city }}, {{ candidate.location.country }} (UTC-5, {{ labels.remote_ready }})
+      &nbsp;|&nbsp; {{ candidate.contact.email }}
+      &nbsp;|&nbsp; {{ candidate.contact.phone }}<br />
+      GitHub: <a href="{{ candidate.contact.github }}">{{ candidate.contact.github }}</a>
+      {% if candidate.contact.linkedin %}
+      &nbsp;|&nbsp; LinkedIn: <a href="{{ candidate.contact.linkedin }}">{{ candidate.contact.linkedin }}</a>
+      {% endif %}
+    </p>
+  </header>
+
+  <section>
+    <h2>{{ labels.summary }}</h2>
+    <p class="summary">{{ plan.professional_summary }}</p>
+  </section>
+
+  <section>
+    <h2>{{ labels.skills }}</h2>
+    <p class="skills-line">
+      <strong>{{ labels.core_stack }}:</strong> {{ plan.highlighted_skills | join(" · ") }}
+    </p>
+    {% if secondary_skills %}
+    <p class="compact-row">
+      <strong>{{ labels.secondary_stack }}:</strong> {{ secondary_skills | join(" · ") }}
+    </p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>{{ labels.experience }}</h2>
+    {% for exp in rendered_experience %}
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">{{ exp.role }} — {{ exp.company }}</span>
+        <span class="entry-dates">{{ exp.start_date }} – {{ exp.end_date }}</span>
+      </div>
+      <div class="entry-sub">{{ exp.employment_type }} | {{ exp.technologies | join(", ") }}</div>
+      <ul>
+        {% for bullet in exp.bullets %}
+        <li>{{ bullet }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section>
+    <h2>{{ labels.projects }}</h2>
+    {% for proj in rendered_projects %}
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">{{ proj.name }}</span>
+        <span class="entry-dates">{{ proj.technologies | join(", ") }}</span>
+      </div>
+      <ul>
+        {% for bullet in proj.bullets %}
+        <li>{{ bullet }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section>
+    <h2>{{ labels.education }}</h2>
+    {% for edu in rendered_education %}
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">{{ edu.program }} — {{ edu.institution }}</span>
+        <span class="entry-dates">{{ edu.date_label }}</span>
+      </div>
+      <div class="entry-sub">{{ edu.status_text }}</div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section>
+    <h2>{{ labels.languages }}</h2>
+    <p class="compact-row">
+      {% for lang_item in rendered_languages %}
+        <strong>{{ lang_item.language }}:</strong> {{ lang_item.level }}{% if not loop.last %} &nbsp;|&nbsp; {% endif %}
+      {% endfor %}
+    </p>
+  </section>
+</body>
+</html>

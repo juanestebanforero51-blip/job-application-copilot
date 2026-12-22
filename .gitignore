@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+credentials.json
+data/jobs.db
+output/cvs/*.pdf
+output/cvs/*.html
+*.egg-info/
+data/perfil_maestro.json
+data/vacante_manual.txt
